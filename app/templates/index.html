@@ -1,125 +1,390 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Task Manager - CI/CD Demo</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            margin: 0;
-            padding: 30px;
-            color: #333;
-        }
-        .container {
-            max-width: 700px;
-            margin: auto;
-            background: #fff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        }
-        h1 { color: #2c3e50; text-align: center; }
-        .subtitle {
-            text-align: center;
-            color: #7f8c8d;
-            margin-bottom: 25px;
-            font-size: 14px;
-        }
-        .form-group { display: flex; gap: 10px; margin-bottom: 20px; }
-        input[type=text] {
-            flex: 1;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 14px;
-        }
-        button {
-            padding: 10px 18px;
-            background: #3498db;
-            color: #fff;
-            border: 0;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 14px;
-        }
-        button:hover { background: #2980b9; }
-        .delete-btn { background: #e74c3c; }
-        .delete-btn:hover { background: #c0392b; }
-        ul { list-style: none; padding: 0; }
-        li {
-            padding: 12px;
-            border-bottom: 1px solid #eee;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .completed { text-decoration: line-through; color: #95a5a6; }
-        .badge {
-            font-size: 11px;
-            padding: 3px 8px;
-            border-radius: 10px;
-            background: #2ecc71;
-            color: #fff;
-            margin-left: 8px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Manager — CI/CD Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3efe6;
+    --surface:#fffdf8;
+    --ink:#21201b;
+    --ink-soft:#6f6e63;
+    --ink-faint:#9c9a8c;
+    --accent:#1d7a4d;
+    --accent-deep:#155c3a;
+    --accent-soft:#e3f0e7;
+    --line:#e6e1d3;
+    --danger:#c0492f;
+    --shadow:0 1px 2px rgba(33,32,27,.04),0 8px 24px -12px rgba(33,32,27,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:'IBM Plex Sans',sans-serif;
+    background-color:var(--paper);
+    background-image:radial-gradient(var(--line) 1px,transparent 1px);
+    background-size:22px 22px;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    padding:48px 20px 80px;
+    line-height:1.55;
+  }
+  .wrap{max-width:680px;margin:0 auto;}
+
+  /* ---------- Header ---------- */
+  header{margin-bottom:34px;}
+  .status-pill{
+    display:inline-flex;align-items:center;gap:7px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent-deep);
+    background:var(--accent-soft);
+    border:1px solid #cbe2d2;
+    padding:5px 11px;border-radius:100px;
+  }
+  .status-pill .dot{
+    width:7px;height:7px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 0 rgba(29,122,77,.5);
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(29,122,77,.45);}
+    70%{box-shadow:0 0 0 8px rgba(29,122,77,0);}
+    100%{box-shadow:0 0 0 0 rgba(29,122,77,0);}
+  }
+  h1{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:800;
+    font-size:clamp(2.4rem,7vw,3.4rem);
+    letter-spacing:-.03em;
+    line-height:1.02;
+    margin:16px 0 8px;
+  }
+  h1 .accent{color:var(--accent);}
+  .subtitle{color:var(--ink-soft);font-size:1rem;max-width:42ch;}
+
+  /* ---------- Progress ---------- */
+  .progress-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px 22px;
+    margin:26px 0;
+    box-shadow:var(--shadow);
+  }
+  .progress-top{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-bottom:13px;
+  }
+  .progress-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+  .progress-count{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:700;font-size:1.5rem;letter-spacing:-.02em;
+  }
+  .progress-count span{color:var(--ink-faint);font-size:1.1rem;}
+  .bar{
+    height:9px;background:#ece7da;border-radius:100px;overflow:hidden;
+  }
+  .bar-fill{
+    height:100%;width:0%;border-radius:100px;
+    background:linear-gradient(90deg,var(--accent),#2fa067);
+    transition:width .6s cubic-bezier(.16,1,.3,1);
+  }
+
+  /* ---------- Add form ---------- */
+  .composer{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:8px;
+    margin-bottom:24px;
+    box-shadow:var(--shadow);
+  }
+  .composer input{
+    width:100%;border:none;background:transparent;
+    font-family:'IBM Plex Sans',sans-serif;color:var(--ink);
+    padding:12px 14px;
+  }
+  .composer input:focus{outline:none;}
+  .composer input::placeholder{color:var(--ink-faint);}
+  #taskTitle{font-size:1.08rem;font-weight:600;}
+  #taskDesc{font-size:.95rem;border-top:1px solid var(--line);}
+  .composer-foot{
+    display:flex;justify-content:flex-end;padding:6px 6px 6px;
+  }
+  .btn-add{
+    font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:.95rem;
+    color:#fff;background:var(--accent);
+    border:none;border-radius:10px;padding:10px 20px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:transform .12s ease,background .2s ease;
+  }
+  .btn-add:hover{background:var(--accent-deep);}
+  .btn-add:active{transform:scale(.97);}
+  .btn-add svg{width:16px;height:16px;}
+
+  /* ---------- Filters ---------- */
+  .filters{display:flex;gap:6px;margin-bottom:14px;}
+  .filter{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    letter-spacing:.04em;text-transform:uppercase;
+    background:transparent;border:1px solid transparent;
+    color:var(--ink-faint);padding:6px 12px;border-radius:8px;cursor:pointer;
+    transition:all .15s ease;
+  }
+  .filter:hover{color:var(--ink);}
+  .filter.active{
+    background:var(--ink);color:var(--paper);
+  }
+
+  /* ---------- Task list ---------- */
+  #list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .task{
+    display:flex;align-items:flex-start;gap:14px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px 16px 16px 18px;
+    box-shadow:var(--shadow);
+    animation:rise .5s cubic-bezier(.16,1,.3,1) both;
+    transition:opacity .25s ease,transform .25s ease;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+  .task.removing{opacity:0;transform:translateX(24px);}
+
+  .check{
+    flex-shrink:0;margin-top:1px;
+    width:22px;height:22px;border-radius:50%;
+    border:2px solid #cdc8b8;background:transparent;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:all .2s ease;
+  }
+  .check:hover{border-color:var(--accent);}
+  .check svg{width:12px;height:12px;opacity:0;transform:scale(.4);transition:all .2s ease;}
+  .task.done .check{background:var(--accent);border-color:var(--accent);}
+  .task.done .check svg{opacity:1;transform:scale(1);stroke:#fff;}
+
+  .task-body{flex:1;min-width:0;}
+  .task-title{
+    font-weight:600;font-size:1.04rem;color:var(--ink);
+    word-wrap:break-word;
+  }
+  .task.done .task-title{color:var(--ink-faint);text-decoration:line-through;}
+  .task-desc{
+    font-size:.92rem;color:var(--ink-soft);margin-top:2px;word-wrap:break-word;
+  }
+  .task.done .task-desc{color:var(--ink-faint);}
+  .task-meta{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    color:var(--ink-faint);margin-top:7px;letter-spacing:.03em;
+  }
+  .del{
+    flex-shrink:0;background:transparent;border:none;cursor:pointer;
+    color:var(--ink-faint);padding:4px;border-radius:7px;
+    display:flex;transition:all .15s ease;
+  }
+  .del:hover{color:var(--danger);background:#f7e7e3;}
+  .del svg{width:16px;height:16px;}
+
+  /* ---------- Empty state ---------- */
+  .empty{
+    text-align:center;padding:48px 20px;color:var(--ink-faint);
+  }
+  .empty .mark{
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:800;
+    font-size:2.2rem;color:#d9d3c3;margin-bottom:6px;
+  }
+  .empty p{font-size:.95rem;}
+
+  footer{
+    text-align:center;margin-top:40px;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    color:var(--ink-faint);letter-spacing:.04em;
+  }
+  footer a{color:var(--ink-soft);text-decoration:none;}
+
+  /* staggered load */
+  .stagger{animation:rise .55s cubic-bezier(.16,1,.3,1) both;}
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1>📋 Task Manager</h1>
-        <p class="subtitle">A demo Flask app deployed via an automated CI/CD pipeline</p>
+<div class="wrap">
 
-        <div class="form-group">
-            <input type="text" id="taskTitle" placeholder="Enter a new task...">
-            <button onclick="addTask()">Add Task</button>
-        </div>
+  <header>
+    <span class="status-pill"><span class="dot"></span>pipeline: passing</span>
+    <h1>Task <span class="accent">Manager</span></h1>
+    <p class="subtitle">A Flask &amp; SQLite app, continuously built, tested and deployed by a GitHub Actions pipeline.</p>
+  </header>
 
-        <ul id="taskList">
-            {% for task in tasks %}
-            <li id="task-{{ task.id }}">
-                <span class="{% if task.completed %}completed{% endif %}">
-                    {{ task.title }}
-                </span>
-                <div>
-                    <button onclick="toggleTask({{ task.id }}, {{ task.completed|lower }})">
-                        {% if task.completed %}Undo{% else %}Done{% endif %}
-                    </button>
-                    <button class="delete-btn" onclick="deleteTask({{ task.id }})">Delete</button>
-                </div>
-            </li>
-            {% endfor %}
-        </ul>
+  <div class="progress-card stagger" style="animation-delay:.06s">
+    <div class="progress-top">
+      <span class="progress-label">Progress</span>
+      <span class="progress-count" id="progressCount">0<span> / 0 done</span></span>
     </div>
+    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+  </div>
 
-    <script>
-        // Add a new task by calling the REST API
-        async function addTask() {
-            const title = document.getElementById("taskTitle").value.trim();
-            if (!title) return;
-            await fetch("/api/tasks", {
-                method: "POST",
-                headers: {"Content-Type": "application/json"},
-                body: JSON.stringify({title: title})
-            });
-            location.reload();
-        }
+  <div class="composer stagger" style="animation-delay:.12s">
+    <input type="text" id="taskTitle" placeholder="What needs to be done?" maxlength="120"
+           onkeydown="if(event.key==='Enter')document.getElementById('taskDesc').focus()">
+    <input type="text" id="taskDesc" placeholder="Add a short description (optional)" maxlength="500"
+           onkeydown="if(event.key==='Enter')addTask()">
+    <div class="composer-foot">
+      <button class="btn-add" onclick="addTask()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14"/></svg>
+        Add Task
+      </button>
+    </div>
+  </div>
 
-        // Mark task done / undone
-        async function toggleTask(id, currentStatus) {
-            await fetch(`/api/tasks/${id}`, {
-                method: "PUT",
-                headers: {"Content-Type": "application/json"},
-                body: JSON.stringify({completed: !currentStatus})
-            });
-            location.reload();
-        }
+  <div class="filters stagger" style="animation-delay:.18s">
+    <button class="filter active" data-filter="all"       onclick="setFilter('all',this)">All</button>
+    <button class="filter"        data-filter="active"    onclick="setFilter('active',this)">Active</button>
+    <button class="filter"        data-filter="completed" onclick="setFilter('completed',this)">Done</button>
+  </div>
 
-        // Delete a task
-        async function deleteTask(id) {
-            await fetch(`/api/tasks/${id}`, {method: "DELETE"});
-            location.reload();
-        }
-    </script>
+  <ul id="list"></ul>
+
+  <footer>
+    Built for the CI/CD Pipeline project &nbsp;·&nbsp; <a href="/health">/health</a>
+  </footer>
+
+</div>
+
+<script>
+  const API = "/api/tasks";
+  let tasks = [];
+  let filter = "all";
+
+  // ---- Helpers ----------------------------------------------------------
+  function escapeHtml(str){
+    return String(str ?? "").replace(/[&<>"']/g, c => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[c]));
+  }
+
+  function formatDate(value){
+    if(!value) return "";
+    const d = new Date(value);
+    if(isNaN(d)) return "";
+    const today = new Date();
+    const sameDay = d.toDateString() === today.toDateString();
+    if(sameDay) return "today · " + d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+    return d.toLocaleDateString([], {month:"short", day:"numeric"});
+  }
+
+  // ---- Data -------------------------------------------------------------
+  async function loadTasks(){
+    try{
+      const res  = await fetch(API);
+      const data = await res.json();
+      tasks = Array.isArray(data) ? data : (data.tasks || []);
+      render();
+    }catch(err){
+      console.error("Could not load tasks:", err);
+      document.getElementById("list").innerHTML =
+        '<div class="empty"><div class="mark">!</div><p>Could not reach the server. Is the Flask app running?</p></div>';
+    }
+  }
+
+  async function addTask(){
+    const titleEl = document.getElementById("taskTitle");
+    const descEl  = document.getElementById("taskDesc");
+    const title   = titleEl.value.trim();
+    if(!title){ titleEl.focus(); return; }
+    try{
+      await fetch(API, {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({ title:title, description:descEl.value.trim() })
+      });
+      titleEl.value = ""; descEl.value = ""; titleEl.focus();
+      await loadTasks();
+    }catch(err){ console.error("Add failed:", err); }
+  }
+
+  async function toggleTask(id, current){
+    try{
+      await fetch(`${API}/${id}`, {
+        method:"PUT",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({ completed: !current })
+      });
+      await loadTasks();
+    }catch(err){ console.error("Toggle failed:", err); }
+  }
+
+  async function deleteTask(id, el){
+    try{
+      el.classList.add("removing");
+      await fetch(`${API}/${id}`, { method:"DELETE" });
+      setTimeout(loadTasks, 240);
+    }catch(err){ console.error("Delete failed:", err); }
+  }
+
+  // ---- Filtering --------------------------------------------------------
+  function setFilter(name, btn){
+    filter = name;
+    document.querySelectorAll(".filter").forEach(f => f.classList.remove("active"));
+    btn.classList.add("active");
+    render();
+  }
+
+  // ---- Render -----------------------------------------------------------
+  function render(){
+    const list  = document.getElementById("list");
+    const total = tasks.length;
+    const done  = tasks.filter(t => t.completed).length;
+
+    // progress
+    document.getElementById("progressCount").innerHTML =
+      `${done}<span> / ${total} done</span>`;
+    document.getElementById("barFill").style.width =
+      (total ? (done/total*100) : 0) + "%";
+
+    // filtered view
+    let view = tasks;
+    if(filter === "active")    view = tasks.filter(t => !t.completed);
+    if(filter === "completed") view = tasks.filter(t =>  t.completed);
+
+    if(view.length === 0){
+      const msg = total === 0
+        ? "No tasks yet — add your first one above."
+        : "Nothing here. Try a different filter.";
+      list.innerHTML = `<div class="empty"><div class="mark">~</div><p>${msg}</p></div>`;
+      return;
+    }
+
+    list.innerHTML = view.map((t, i) => `
+      <li class="task ${t.completed ? "done" : ""}" style="animation-delay:${i*0.05}s">
+        <button class="check" onclick="toggleTask(${t.id}, ${!!t.completed})" aria-label="Toggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6L9 17l-5-5"/></svg>
+        </button>
+        <div class="task-body">
+          <div class="task-title">${escapeHtml(t.title)}</div>
+          ${t.description ? `<div class="task-desc">${escapeHtml(t.description)}</div>` : ""}
+          ${t.created_at ? `<div class="task-meta">added ${escapeHtml(formatDate(t.created_at))}</div>` : ""}
+        </div>
+        <button class="del" onclick="deleteTask(${t.id}, this.closest('.task'))" aria-label="Delete">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+        </button>
+      </li>
+    `).join("");
+  }
+
+  // ---- Init -------------------------------------------------------------
+  loadTasks();
+</script>
 </body>
 </html>
