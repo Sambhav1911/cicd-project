@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="510"
+     viewBox="0 0 950 510" font-family="Times New Roman, serif">
+<style>
+    .title { font: bold 18px 'Times New Roman', serif; fill: #1F4E79; }
+    .label { font: 14px 'Times New Roman', serif; fill: #000; }
+    .small { font: 12px 'Times New Roman', serif; fill: #000; }
+    .bold { font: bold 14px 'Times New Roman', serif; fill: #000; }
+    .white { font: bold 14px 'Times New Roman', serif; fill: #FFF; }
+    .arrow { stroke: #000; stroke-width: 1.8; fill: none; }
+    .box-blue { fill: #4472C4; stroke: #1F3864; stroke-width: 2; }
+    .box-green { fill: #70AD47; stroke: #385723; stroke-width: 2; }
+    .box-orange { fill: #ED7D31; stroke: #843C0C; stroke-width: 2; }
+    .box-grey { fill: #A6A6A6; stroke: #404040; stroke-width: 2; }
+    .box-light { fill: #DEEBF7; stroke: #1F4E79; stroke-width: 2; }
+    .box-yellow { fill: #FFD966; stroke: #BF8F00; stroke-width: 2; }
+</style>
+
+<defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3"
+            orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L9,3 z" fill="#000"/>
+    </marker>
+</defs>
+
+
+<text x="475" y="30" text-anchor="middle" class="title">Sequence Diagram - Task Creation</text>
+
+<!-- Lifeline boxes (top) -->
+<rect x="40" y="60" width="120" height="40" class="box-grey"/>
+<text x="100" y="85" text-anchor="middle" class="white">User (Browser)</text>
+
+<rect x="220" y="60" width="120" height="40" class="box-blue"/>
+<text x="280" y="85" text-anchor="middle" class="white">Flask Routes</text>
+
+<rect x="400" y="60" width="120" height="40" class="box-green"/>
+<text x="460" y="85" text-anchor="middle" class="white">add_task()</text>
+
+<rect x="580" y="60" width="120" height="40" class="box-orange"/>
+<text x="640" y="85" text-anchor="middle" class="white">Task Model</text>
+
+<rect x="760" y="60" width="140" height="40" class="box-grey"/>
+<text x="830" y="85" text-anchor="middle" class="white">SQLite DB</text>
+
+<!-- Lifelines (dashed vertical lines) -->
+<line x1="100" y1="100" x2="100" y2="500" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="280" y1="100" x2="280" y2="500" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="460" y1="100" x2="460" y2="500" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="640" y1="100" x2="640" y2="500" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="830" y1="100" x2="830" y2="500" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>
+
+<!-- Activation boxes (rectangles on lifelines) -->
+<rect x="95" y="130" width="10" height="40" fill="#DEEBF7" stroke="#000"/>
+<rect x="275" y="160" width="10" height="220" fill="#DEEBF7" stroke="#000"/>
+<rect x="455" y="200" width="10" height="160" fill="#DEEBF7" stroke="#000"/>
+<rect x="635" y="240" width="10" height="80" fill="#DEEBF7" stroke="#000"/>
+<rect x="825" y="270" width="10" height="30" fill="#DEEBF7" stroke="#000"/>
+
+<!-- Messages -->
+<line x1="105" y1="155" x2="275" y2="155" class="arrow" marker-end="url(#arrow)"/>
+<text x="190" y="148" text-anchor="middle" class="small">1. POST /api/tasks {title}</text>
+
+<line x1="285" y1="200" x2="455" y2="200" class="arrow" marker-end="url(#arrow)"/>
+<text x="370" y="193" text-anchor="middle" class="small">2. validate input</text>
+
+<line x1="465" y1="240" x2="635" y2="240" class="arrow" marker-end="url(#arrow)"/>
+<text x="550" y="233" text-anchor="middle" class="small">3. Task(title=...)</text>
+
+<line x1="645" y1="280" x2="825" y2="280" class="arrow" marker-end="url(#arrow)"/>
+<text x="735" y="273" text-anchor="middle" class="small">4. db.session.commit()</text>
+
+<line x1="825" y1="300" x2="645" y2="300" stroke="#000" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+<text x="735" y="315" text-anchor="middle" class="small">5. INSERT successful (id=N)</text>
+
+<line x1="635" y1="340" x2="465" y2="340" stroke="#000" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+<text x="550" y="333" text-anchor="middle" class="small">6. Task object returned</text>
+
+<line x1="455" y1="370" x2="285" y2="370" stroke="#000" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+<text x="370" y="363" text-anchor="middle" class="small">7. task.to_dict()</text>
+
+<line x1="275" y1="400" x2="105" y2="400" stroke="#000" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+<text x="190" y="393" text-anchor="middle" class="small">8. HTTP 201 Created + JSON</text>
+
+<!-- Note -->
+<rect x="170" y="450" width="600" height="30" fill="#FFF2CC" stroke="#806000"/>
+<text x="470" y="470" text-anchor="middle" class="small">Solid arrows = synchronous calls; Dashed arrows = return values</text>
+
+</svg>

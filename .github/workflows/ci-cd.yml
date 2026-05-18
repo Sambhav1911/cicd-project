@@ -1,0 +1,185 @@
+# =====================================================================
+# GitHub Actions Workflow - Automated CI/CD Pipeline
+# =====================================================================
+# This file defines the entire pipeline. When code is pushed to GitHub,
+# this workflow automatically:
+#   STAGE 1 - Lints the code (style & quality check)
+#   STAGE 2 - Runs all unit tests with coverage report (Continuous Integration)
+#   STAGE 3 - Builds a Docker image and tests the container (Continuous Delivery)
+#   STAGE 4 - Deploys the application (Continuous Deployment - simulated)
+# =====================================================================
+
+name: CI/CD Pipeline
+
+# ----------------------------- TRIGGERS -----------------------------
+# When should this workflow run?
+on:
+  push:
+    branches: [ main, master ]   # Run on every push to main / master
+  pull_request:
+    branches: [ main, master ]   # Run on every PR targeting main / master
+  workflow_dispatch:             # Allow manual triggering from GitHub UI
+
+# ----------------------------- JOBS ---------------------------------
+jobs:
+
+  # ============== STAGE 1: Code Quality (Lint) ==================
+  lint:
+    name: Stage 1 - Code Quality Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run flake8 (linter)
+        run: |
+          # Stop the build if there are syntax errors / undefined names
+          flake8 app/ --count --select=E9,F63,F7,F82 --show-source --statistics
+          # Otherwise just print warnings (don't fail the build)
+          flake8 app/ --count --max-line-length=120 --statistics --exit-zero
+
+  # ============== STAGE 2: Automated Testing ====================
+  test:
+    name: Stage 2 - Run Unit Tests
+    runs-on: ubuntu-latest
+    needs: lint        # Only run if 'lint' succeeds
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run pytest with coverage
+        run: |
+          pytest tests/ -v --cov=app --cov-report=term-missing --cov-report=xml
+
+      - name: Upload coverage report (artifact)
+        uses: actions/upload-artifact@v4
+        if: always()                # Upload even if tests fail
+        with:
+          name: coverage-report
+          path: coverage.xml
+          retention-days: 7
+
+  # ============== STAGE 3: Build Docker Image ===================
+  build:
+    name: Stage 3 - Build Docker Image
+    runs-on: ubuntu-latest
+    needs: test        # Only build if tests pass
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image
+        run: |
+          docker build -t taskmanager:${{ github.sha }} -t taskmanager:latest .
+          echo "Docker image built successfully"
+
+      - name: Test the Docker image (smoke test)
+        run: |
+          # Start the container in detached mode
+          docker run -d -p 5000:5000 --name test-container taskmanager:latest
+          # Wait for the app to start up
+          sleep 8
+          # Hit the /health endpoint to verify the container works
+          curl -f http://localhost:5000/health || (docker logs test-container && exit 1)
+          echo "Container health check passed"
+          # Cleanup
+          docker stop test-container
+          docker rm test-container
+
+      - name: Save image as artifact
+        run: |
+          docker save taskmanager:latest | gzip > taskmanager-image.tar.gz
+
+      - name: Upload Docker image artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-image
+          path: taskmanager-image.tar.gz
+          retention-days: 7
+
+  # ============== STAGE 4: Deployment (Simulated) ===============
+  deploy:
+    name: Stage 4 - Deploy Application
+    runs-on: ubuntu-latest
+    needs: build        # Only deploy if build succeeds
+    # Only deploy from the main branch (not from pull requests)
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Simulate deployment
+        run: |
+          echo "============================================"
+          echo "  DEPLOYING APPLICATION TO PRODUCTION..."
+          echo "============================================"
+          echo "Commit SHA  : ${{ github.sha }}"
+          echo "Branch      : ${{ github.ref_name }}"
+          echo "Triggered by: ${{ github.actor }}"
+          echo "Time        : $(date)"
+          echo "--------------------------------------------"
+          echo "In a real-world setup this stage would:"
+          echo "  1. Push the Docker image to a registry"
+          echo "     (Docker Hub / AWS ECR / GCR)"
+          echo "  2. SSH into the cloud server"
+          echo "     (AWS EC2 / Azure VM / GCP Compute Engine)"
+          echo "  3. Pull the new image and restart the container"
+          echo "  4. Run a smoke test against the live URL"
+          echo "============================================"
+          echo "Deployment simulated successfully."
+
+      # ---------------------------------------------------------------
+      # OPTIONAL: REAL DEPLOYMENT STEPS (commented out for safety)
+      # Uncomment and configure once you have a Docker Hub / AWS account
+      # ---------------------------------------------------------------
+      #
+      # - name: Login to Docker Hub
+      #   uses: docker/login-action@v3
+      #   with:
+      #     username: ${{ secrets.DOCKER_USERNAME }}
+      #     password: ${{ secrets.DOCKER_PASSWORD }}
+      #
+      # - name: Push image to Docker Hub
+      #   run: |
+      #     docker tag taskmanager:latest ${{ secrets.DOCKER_USERNAME }}/taskmanager:latest
+      #     docker push ${{ secrets.DOCKER_USERNAME }}/taskmanager:latest
+      #
+      # - name: Deploy to AWS EC2 via SSH
+      #   uses: appleboy/ssh-action@v1
+      #   with:
+      #     host: ${{ secrets.EC2_HOST }}
+      #     username: ${{ secrets.EC2_USER }}
+      #     key: ${{ secrets.EC2_SSH_KEY }}
+      #     script: |
+      #       docker pull ${{ secrets.DOCKER_USERNAME }}/taskmanager:latest
+      #       docker stop taskmanager || true
+      #       docker rm taskmanager || true
+      #       docker run -d -p 80:5000 --name taskmanager \
+      #         ${{ secrets.DOCKER_USERNAME }}/taskmanager:latest

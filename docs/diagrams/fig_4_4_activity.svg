@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="770"
+     viewBox="0 0 700 770" font-family="Times New Roman, serif">
+<style>
+    .title { font: bold 18px 'Times New Roman', serif; fill: #1F4E79; }
+    .label { font: 14px 'Times New Roman', serif; fill: #000; }
+    .small { font: 12px 'Times New Roman', serif; fill: #000; }
+    .bold { font: bold 14px 'Times New Roman', serif; fill: #000; }
+    .white { font: bold 14px 'Times New Roman', serif; fill: #FFF; }
+    .arrow { stroke: #000; stroke-width: 1.8; fill: none; }
+    .box-blue { fill: #4472C4; stroke: #1F3864; stroke-width: 2; }
+    .box-green { fill: #70AD47; stroke: #385723; stroke-width: 2; }
+    .box-orange { fill: #ED7D31; stroke: #843C0C; stroke-width: 2; }
+    .box-grey { fill: #A6A6A6; stroke: #404040; stroke-width: 2; }
+    .box-light { fill: #DEEBF7; stroke: #1F4E79; stroke-width: 2; }
+    .box-yellow { fill: #FFD966; stroke: #BF8F00; stroke-width: 2; }
+</style>
+
+<defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3"
+            orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L9,3 z" fill="#000"/>
+    </marker>
+</defs>
+
+
+<text x="350" y="30" text-anchor="middle" class="title">Activity Diagram - Pipeline Execution</text>
+
+<!-- Start node -->
+<circle cx="350" cy="65" r="12" fill="#000"/>
+
+<!-- Activity 1 -->
+<rect x="270" y="100" width="160" height="40" rx="20" class="box-light"/>
+<text x="350" y="125" text-anchor="middle" class="label">Developer Pushes Code</text>
+
+<!-- Activity 2 -->
+<rect x="270" y="160" width="160" height="40" rx="20" class="box-light"/>
+<text x="350" y="185" text-anchor="middle" class="label">GitHub Triggers Workflow</text>
+
+<!-- Stage 1: Lint -->
+<rect x="270" y="220" width="160" height="40" rx="20" class="box-blue"/>
+<text x="350" y="245" text-anchor="middle" class="white">Run flake8 (Lint)</text>
+
+<!-- Decision diamond after lint -->
+<polygon points="350,275 410,310 350,345 290,310" fill="#FFF2CC" stroke="#806000" stroke-width="2"/>
+<text x="350" y="315" text-anchor="middle" class="small">Pass?</text>
+
+<!-- Stage 2: Test -->
+<rect x="270" y="365" width="160" height="40" rx="20" class="box-blue"/>
+<text x="350" y="390" text-anchor="middle" class="white">Run pytest (Test)</text>
+
+<!-- Decision diamond after test -->
+<polygon points="350,420 410,455 350,490 290,455" fill="#FFF2CC" stroke="#806000" stroke-width="2"/>
+<text x="350" y="460" text-anchor="middle" class="small">Pass?</text>
+
+<!-- Stage 3: Build -->
+<rect x="270" y="510" width="160" height="40" rx="20" class="box-blue"/>
+<text x="350" y="535" text-anchor="middle" class="white">Build Docker Image</text>
+
+<!-- Decision diamond after build -->
+<polygon points="350,565 410,600 350,635 290,600" fill="#FFF2CC" stroke="#806000" stroke-width="2"/>
+<text x="350" y="605" text-anchor="middle" class="small">Pass?</text>
+
+<!-- Stage 4: Deploy -->
+<rect x="270" y="655" width="160" height="40" rx="20" class="box-green"/>
+<text x="350" y="680" text-anchor="middle" class="white">Deploy to Production</text>
+
+<!-- End node -->
+<circle cx="350" cy="730" r="12" fill="none" stroke="#000" stroke-width="3"/>
+<circle cx="350" cy="730" r="7" fill="#000"/>
+
+<!-- Failure end -->
+<circle cx="600" cy="475" r="12" fill="none" stroke="red" stroke-width="3"/>
+<circle cx="600" cy="475" r="7" fill="red"/>
+<rect x="500" y="420" width="200" height="40" rx="20" fill="#FFD7D7" stroke="red" stroke-width="2"/>
+<text x="600" y="445" text-anchor="middle" class="bold" fill="red">Pipeline Aborted</text>
+
+<!-- Arrows -->
+<line x1="350" y1="77" x2="350" y2="100" class="arrow" marker-end="url(#arrow)"/>
+<line x1="350" y1="140" x2="350" y2="160" class="arrow" marker-end="url(#arrow)"/>
+<line x1="350" y1="200" x2="350" y2="220" class="arrow" marker-end="url(#arrow)"/>
+<line x1="350" y1="260" x2="350" y2="275" class="arrow" marker-end="url(#arrow)"/>
+<line x1="350" y1="345" x2="350" y2="365" class="arrow" marker-end="url(#arrow)"/>
+<line x1="350" y1="405" x2="350" y2="420" class="arrow" marker-end="url(#arrow)"/>
+<line x1="350" y1="490" x2="350" y2="510" class="arrow" marker-end="url(#arrow)"/>
+<line x1="350" y1="550" x2="350" y2="565" class="arrow" marker-end="url(#arrow)"/>
+<line x1="350" y1="635" x2="350" y2="655" class="arrow" marker-end="url(#arrow)"/>
+<line x1="350" y1="695" x2="350" y2="718" class="arrow" marker-end="url(#arrow)"/>
+
+<!-- Yes labels -->
+<text x="365" y="358" class="small" fill="green">Yes</text>
+<text x="365" y="503" class="small" fill="green">Yes</text>
+<text x="365" y="648" class="small" fill="green">Yes</text>
+
+<!-- Failure arrows from each decision -->
+<line x1="410" y1="310" x2="500" y2="440" stroke="red" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+<line x1="410" y1="455" x2="500" y2="455" stroke="red" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+<line x1="410" y1="600" x2="500" y2="470" stroke="red" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+
+<text x="450" y="345" class="small" fill="red">No</text>
+<text x="445" y="448" class="small" fill="red">No</text>
+<text x="450" y="555" class="small" fill="red">No</text>
+
+<line x1="600" y1="460" x2="600" y2="463" class="arrow" marker-end="url(#arrow)"/>
+
+</svg>

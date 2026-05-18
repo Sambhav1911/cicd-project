@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380"
+     viewBox="0 0 900 380" font-family="Times New Roman, serif">
+<style>
+    .title { font: bold 18px 'Times New Roman', serif; fill: #1F4E79; }
+    .label { font: 14px 'Times New Roman', serif; fill: #000; }
+    .small { font: 12px 'Times New Roman', serif; fill: #000; }
+    .bold { font: bold 14px 'Times New Roman', serif; fill: #000; }
+    .white { font: bold 14px 'Times New Roman', serif; fill: #FFF; }
+    .arrow { stroke: #000; stroke-width: 1.8; fill: none; }
+    .box-blue { fill: #4472C4; stroke: #1F3864; stroke-width: 2; }
+    .box-green { fill: #70AD47; stroke: #385723; stroke-width: 2; }
+    .box-orange { fill: #ED7D31; stroke: #843C0C; stroke-width: 2; }
+    .box-grey { fill: #A6A6A6; stroke: #404040; stroke-width: 2; }
+    .box-light { fill: #DEEBF7; stroke: #1F4E79; stroke-width: 2; }
+    .box-yellow { fill: #FFD966; stroke: #BF8F00; stroke-width: 2; }
+</style>
+
+<defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3"
+            orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L9,3 z" fill="#000"/>
+    </marker>
+</defs>
+
+
+<text x="450" y="30" text-anchor="middle" class="title">System Architecture - 3-Tier with CI/CD</text>
+
+<!-- Client / Browser -->
+<rect x="50" y="60" width="160" height="55" rx="6" class="box-grey"/>
+<text x="130" y="83" text-anchor="middle" class="white">User Browser</text>
+<text x="130" y="103" text-anchor="middle" class="white" font-size="11">(HTML/CSS/JS)</text>
+
+<!-- Arrow user -> presentation -->
+<line x1="210" y1="87" x2="270" y2="87" class="arrow" marker-end="url(#arrow)"/>
+<text x="240" y="80" text-anchor="middle" class="small">HTTP</text>
+
+<!-- Presentation Layer -->
+<rect x="270" y="60" width="170" height="55" rx="6" class="box-blue"/>
+<text x="355" y="80" text-anchor="middle" class="white">Presentation Layer</text>
+<text x="355" y="100" text-anchor="middle" class="white" font-size="11">Flask Routes / Templates</text>
+
+<!-- Arrow presentation -> application -->
+<line x1="355" y1="115" x2="355" y2="160" class="arrow" marker-end="url(#arrow)"/>
+
+<!-- Application Layer -->
+<rect x="270" y="160" width="170" height="55" rx="6" class="box-green"/>
+<text x="355" y="180" text-anchor="middle" class="white">Application Layer</text>
+<text x="355" y="200" text-anchor="middle" class="white" font-size="11">Flask + Gunicorn</text>
+
+<!-- Arrow application -> data -->
+<line x1="355" y1="215" x2="355" y2="260" class="arrow" marker-end="url(#arrow)"/>
+<text x="380" y="240" class="small">SQLAlchemy</text>
+
+<!-- Data Layer -->
+<rect x="270" y="260" width="170" height="55" rx="6" class="box-orange"/>
+<text x="355" y="280" text-anchor="middle" class="white">Data Layer</text>
+<text x="355" y="300" text-anchor="middle" class="white" font-size="11">SQLite Database</text>
+
+<!-- Docker container box (dashed) -->
+<rect x="250" y="40" width="210" height="295" rx="8" fill="none"
+      stroke="#0066CC" stroke-width="2" stroke-dasharray="6,3"/>
+<text x="355" y="355" text-anchor="middle" class="bold" fill="#0066CC">Docker Container</text>
+
+<!-- CI/CD section -->
+<rect x="510" y="60" width="340" height="295" rx="8" fill="#FFF2CC" stroke="#BF8F00" stroke-width="2"/>
+<text x="680" y="85" text-anchor="middle" class="bold">CI/CD Infrastructure</text>
+
+<rect x="535" y="105" width="120" height="40" rx="4" class="box-light"/>
+<text x="595" y="130" text-anchor="middle" class="label">GitHub Repo</text>
+
+<rect x="700" y="105" width="130" height="40" rx="4" class="box-light"/>
+<text x="765" y="130" text-anchor="middle" class="label">GitHub Actions</text>
+
+<line x1="655" y1="125" x2="700" y2="125" class="arrow" marker-end="url(#arrow)"/>
+
+<rect x="535" y="170" width="295" height="40" rx="4" fill="#FFC000" stroke="#806000"/>
+<text x="682" y="195" text-anchor="middle" class="label">Lint &#8594; Test &#8594; Build &#8594; Deploy</text>
+
+<line x1="765" y1="145" x2="765" y2="170" class="arrow" marker-end="url(#arrow)"/>
+
+<rect x="535" y="235" width="295" height="40" rx="4" class="box-grey"/>
+<text x="682" y="260" text-anchor="middle" class="white">Docker Image (Artifact)</text>
+
+<line x1="682" y1="210" x2="682" y2="235" class="arrow" marker-end="url(#arrow)"/>
+
+<rect x="535" y="295" width="295" height="40" rx="4" class="box-green"/>
+<text x="682" y="320" text-anchor="middle" class="white">Production Server / Cloud</text>
+
+<line x1="682" y1="275" x2="682" y2="295" class="arrow" marker-end="url(#arrow)"/>
+
+<!-- Connecting arrow from Container to GitHub repo (dashed) -->
+<line x1="460" y1="187" x2="510" y2="187" stroke="#0066CC" stroke-width="1.5"
+      stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+
+</svg>

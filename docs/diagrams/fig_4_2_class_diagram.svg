@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440"
+     viewBox="0 0 900 440" font-family="Times New Roman, serif">
+<style>
+    .title { font: bold 18px 'Times New Roman', serif; fill: #1F4E79; }
+    .label { font: 14px 'Times New Roman', serif; fill: #000; }
+    .small { font: 12px 'Times New Roman', serif; fill: #000; }
+    .bold { font: bold 14px 'Times New Roman', serif; fill: #000; }
+    .white { font: bold 14px 'Times New Roman', serif; fill: #FFF; }
+    .arrow { stroke: #000; stroke-width: 1.8; fill: none; }
+    .box-blue { fill: #4472C4; stroke: #1F3864; stroke-width: 2; }
+    .box-green { fill: #70AD47; stroke: #385723; stroke-width: 2; }
+    .box-orange { fill: #ED7D31; stroke: #843C0C; stroke-width: 2; }
+    .box-grey { fill: #A6A6A6; stroke: #404040; stroke-width: 2; }
+    .box-light { fill: #DEEBF7; stroke: #1F4E79; stroke-width: 2; }
+    .box-yellow { fill: #FFD966; stroke: #BF8F00; stroke-width: 2; }
+</style>
+
+<defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3"
+            orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L9,3 z" fill="#000"/>
+    </marker>
+</defs>
+
+
+<text x="400" y="30" text-anchor="middle" class="title">Class Diagram</text>
+
+<!-- Task class -->
+<rect x="80" y="80" width="220" height="240" fill="#FFF" stroke="#000" stroke-width="2"/>
+<rect x="80" y="80" width="220" height="30" class="box-blue"/>
+<text x="190" y="100" text-anchor="middle" class="white">Task</text>
+
+<line x1="80" y1="110" x2="300" y2="110" stroke="#000" stroke-width="1"/>
+<text x="90" y="130" class="small">- id : Integer (PK)</text>
+<text x="90" y="150" class="small">- title : String(120) [NOT NULL]</text>
+<text x="90" y="170" class="small">- description : String(500)</text>
+<text x="90" y="190" class="small">- completed : Boolean</text>
+<text x="90" y="210" class="small">- created_at : DateTime</text>
+
+<line x1="80" y1="225" x2="300" y2="225" stroke="#000" stroke-width="1"/>
+<text x="90" y="245" class="small">+ to_dict() : dict</text>
+<text x="90" y="265" class="small">+ __init__(title, description)</text>
+<text x="90" y="285" class="small">+ __repr__() : String</text>
+<text x="90" y="305" class="small">+ query : Query (inherited)</text>
+
+<!-- Flask App class -->
+<rect x="400" y="80" width="220" height="160" fill="#FFF" stroke="#000" stroke-width="2"/>
+<rect x="400" y="80" width="220" height="30" class="box-green"/>
+<text x="510" y="100" text-anchor="middle" class="white">FlaskApp</text>
+
+<line x1="400" y1="110" x2="620" y2="110" stroke="#000" stroke-width="1"/>
+<text x="410" y="130" class="small">- config : dict</text>
+<text x="410" y="150" class="small">- url_map : Map</text>
+
+<line x1="400" y1="160" x2="620" y2="160" stroke="#000" stroke-width="1"/>
+<text x="410" y="180" class="small">+ route(rule)</text>
+<text x="410" y="200" class="small">+ run(host, port)</text>
+<text x="410" y="220" class="small">+ test_client()</text>
+
+<!-- DB / SQLAlchemy class -->
+<rect x="400" y="280" width="220" height="120" fill="#FFF" stroke="#000" stroke-width="2"/>
+<rect x="400" y="280" width="220" height="30" class="box-orange"/>
+<text x="510" y="300" text-anchor="middle" class="white">SQLAlchemy</text>
+
+<line x1="400" y1="310" x2="620" y2="310" stroke="#000" stroke-width="1"/>
+<text x="410" y="330" class="small">- session : Session</text>
+<text x="410" y="350" class="small">- engine : Engine</text>
+
+<line x1="400" y1="360" x2="620" y2="360" stroke="#000" stroke-width="1"/>
+<text x="410" y="380" class="small">+ create_all()</text>
+
+<!-- Relationships -->
+<!-- Task uses SQLAlchemy db -->
+<line x1="300" y1="200" x2="400" y2="200" class="arrow" marker-end="url(#arrow)"/>
+<text x="345" y="195" text-anchor="middle" class="small">uses</text>
+
+<line x1="300" y1="280" x2="400" y2="340" class="arrow" marker-end="url(#arrow)"/>
+<text x="345" y="305" class="small">persists</text>
+
+<!-- App uses Task -->
+<line x1="510" y1="240" x2="510" y2="280" class="arrow" marker-end="url(#arrow)"/>
+<text x="520" y="265" class="small">uses</text>
+
+<!-- Stereotypes -->
+<text x="190" y="73" text-anchor="middle" class="small" font-style="italic">&#171;Model&#187;</text>
+<text x="510" y="73" text-anchor="middle" class="small" font-style="italic">&#171;Controller&#187;</text>
+<text x="510" y="273" text-anchor="middle" class="small" font-style="italic">&#171;Persistence&#187;</text>
+
+<!-- Database table representation -->
+<rect x="700" y="280" width="160" height="120" fill="#FFF" stroke="#000" stroke-width="2"/>
+<rect x="700" y="280" width="160" height="30" class="box-grey"/>
+<text x="780" y="300" text-anchor="middle" class="white">SQLite DB</text>
+<text x="710" y="335" class="small">Table: tasks</text>
+<text x="710" y="360" class="small">File: tasks.db</text>
+<text x="710" y="385" class="small">Engine: SQLite 3.x</text>
+
+<line x1="620" y1="340" x2="700" y2="340" class="arrow" marker-end="url(#arrow)"/>
+
+</svg>

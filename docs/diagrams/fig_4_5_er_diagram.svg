@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"
+     viewBox="0 0 800 500" font-family="Times New Roman, serif">
+<style>
+    .title { font: bold 18px 'Times New Roman', serif; fill: #1F4E79; }
+    .label { font: 14px 'Times New Roman', serif; fill: #000; }
+    .small { font: 12px 'Times New Roman', serif; fill: #000; }
+    .bold { font: bold 14px 'Times New Roman', serif; fill: #000; }
+    .white { font: bold 14px 'Times New Roman', serif; fill: #FFF; }
+    .arrow { stroke: #000; stroke-width: 1.8; fill: none; }
+    .box-blue { fill: #4472C4; stroke: #1F3864; stroke-width: 2; }
+    .box-green { fill: #70AD47; stroke: #385723; stroke-width: 2; }
+    .box-orange { fill: #ED7D31; stroke: #843C0C; stroke-width: 2; }
+    .box-grey { fill: #A6A6A6; stroke: #404040; stroke-width: 2; }
+    .box-light { fill: #DEEBF7; stroke: #1F4E79; stroke-width: 2; }
+    .box-yellow { fill: #FFD966; stroke: #BF8F00; stroke-width: 2; }
+</style>
+
+<defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3"
+            orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L9,3 z" fill="#000"/>
+    </marker>
+</defs>
+
+
+<text x="400" y="30" text-anchor="middle" class="title">Entity Relationship (ER) Diagram</text>
+
+<!-- Tasks entity (rectangle) -->
+<rect x="280" y="100" width="240" height="60" class="box-blue"/>
+<text x="400" y="135" text-anchor="middle" class="white" font-size="20">tasks</text>
+
+<!-- Attributes (ovals) -->
+<ellipse cx="100" cy="80" rx="55" ry="25" fill="#FFF" stroke="#000" stroke-width="2"/>
+<text x="100" y="85" text-anchor="middle" class="small" font-weight="bold" text-decoration="underline">id (PK)</text>
+
+<ellipse cx="100" cy="160" rx="55" ry="25" fill="#FFF" stroke="#000" stroke-width="2"/>
+<text x="100" y="165" text-anchor="middle" class="small">title</text>
+
+<ellipse cx="100" cy="240" rx="55" ry="25" fill="#FFF" stroke="#000" stroke-width="2"/>
+<text x="100" y="245" text-anchor="middle" class="small">description</text>
+
+<ellipse cx="700" cy="80" rx="55" ry="25" fill="#FFF" stroke="#000" stroke-width="2"/>
+<text x="700" y="85" text-anchor="middle" class="small">completed</text>
+
+<ellipse cx="700" cy="160" rx="55" ry="25" fill="#FFF" stroke="#000" stroke-width="2"/>
+<text x="700" y="165" text-anchor="middle" class="small">created_at</text>
+
+<!-- Lines from attributes to entity -->
+<line x1="155" y1="80" x2="280" y2="115" stroke="#000" stroke-width="1.5"/>
+<line x1="155" y1="160" x2="280" y2="135" stroke="#000" stroke-width="1.5"/>
+<line x1="155" y1="240" x2="280" y2="155" stroke="#000" stroke-width="1.5"/>
+<line x1="645" y1="80" x2="520" y2="115" stroke="#000" stroke-width="1.5"/>
+<line x1="645" y1="160" x2="520" y2="135" stroke="#000" stroke-width="1.5"/>
+
+<!-- Schema details box -->
+<rect x="200" y="290" width="400" height="160" fill="#F2F2F2" stroke="#666" stroke-width="1"/>
+<text x="400" y="312" text-anchor="middle" class="bold">Attribute Specifications</text>
+<text x="220" y="335" class="small">&#8226; id - INTEGER, PRIMARY KEY, AUTOINCREMENT</text>
+<text x="220" y="358" class="small">&#8226; title - VARCHAR(120), NOT NULL</text>
+<text x="220" y="381" class="small">&#8226; description - VARCHAR(500), DEFAULT ''</text>
+<text x="220" y="404" class="small">&#8226; completed - BOOLEAN, DEFAULT FALSE</text>
+<text x="220" y="427" class="small">&#8226; created_at - DATETIME, DEFAULT CURRENT_TIMESTAMP</text>
+
+<text x="400" y="475" text-anchor="middle" class="small" font-style="italic">
+    Note: Underlined attribute is the primary key. Single entity model in current scope.
+</text>
+
+</svg>

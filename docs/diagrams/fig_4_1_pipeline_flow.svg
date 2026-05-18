@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440"
+     viewBox="0 0 1000 440" font-family="Times New Roman, serif">
+<style>
+    .title { font: bold 18px 'Times New Roman', serif; fill: #1F4E79; }
+    .label { font: 14px 'Times New Roman', serif; fill: #000; }
+    .small { font: 12px 'Times New Roman', serif; fill: #000; }
+    .bold { font: bold 14px 'Times New Roman', serif; fill: #000; }
+    .white { font: bold 14px 'Times New Roman', serif; fill: #FFF; }
+    .arrow { stroke: #000; stroke-width: 1.8; fill: none; }
+    .box-blue { fill: #4472C4; stroke: #1F3864; stroke-width: 2; }
+    .box-green { fill: #70AD47; stroke: #385723; stroke-width: 2; }
+    .box-orange { fill: #ED7D31; stroke: #843C0C; stroke-width: 2; }
+    .box-grey { fill: #A6A6A6; stroke: #404040; stroke-width: 2; }
+    .box-light { fill: #DEEBF7; stroke: #1F4E79; stroke-width: 2; }
+    .box-yellow { fill: #FFD966; stroke: #BF8F00; stroke-width: 2; }
+</style>
+
+<defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3"
+            orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L9,3 z" fill="#000"/>
+    </marker>
+</defs>
+
+
+<text x="500" y="30" text-anchor="middle" class="title">CI/CD Pipeline Flow Diagram</text>
+
+<!-- Trigger -->
+<rect x="40" y="100" width="120" height="60" rx="8" class="box-grey"/>
+<text x="100" y="125" text-anchor="middle" class="white">git push</text>
+<text x="100" y="145" text-anchor="middle" class="white" font-size="11">(trigger)</text>
+
+<!-- Stage 1: Lint -->
+<rect x="200" y="100" width="140" height="60" rx="8" class="box-blue"/>
+<text x="270" y="120" text-anchor="middle" class="white">Stage 1</text>
+<text x="270" y="138" text-anchor="middle" class="white">Lint</text>
+<text x="270" y="153" text-anchor="middle" class="white" font-size="10">(flake8)</text>
+
+<!-- Stage 2: Test -->
+<rect x="380" y="100" width="140" height="60" rx="8" class="box-blue"/>
+<text x="450" y="120" text-anchor="middle" class="white">Stage 2</text>
+<text x="450" y="138" text-anchor="middle" class="white">Test</text>
+<text x="450" y="153" text-anchor="middle" class="white" font-size="10">(pytest + cov)</text>
+
+<!-- Stage 3: Build -->
+<rect x="560" y="100" width="140" height="60" rx="8" class="box-blue"/>
+<text x="630" y="120" text-anchor="middle" class="white">Stage 3</text>
+<text x="630" y="138" text-anchor="middle" class="white">Build</text>
+<text x="630" y="153" text-anchor="middle" class="white" font-size="10">(Docker)</text>
+
+<!-- Stage 4: Deploy -->
+<rect x="740" y="100" width="140" height="60" rx="8" class="box-green"/>
+<text x="810" y="120" text-anchor="middle" class="white">Stage 4</text>
+<text x="810" y="138" text-anchor="middle" class="white">Deploy</text>
+<text x="810" y="153" text-anchor="middle" class="white" font-size="10">(Production)</text>
+
+<!-- Arrows between stages -->
+<line x1="160" y1="130" x2="200" y2="130" class="arrow" marker-end="url(#arrow)"/>
+<line x1="340" y1="130" x2="380" y2="130" class="arrow" marker-end="url(#arrow)"/>
+<line x1="520" y1="130" x2="560" y2="130" class="arrow" marker-end="url(#arrow)"/>
+<line x1="700" y1="130" x2="740" y2="130" class="arrow" marker-end="url(#arrow)"/>
+
+<!-- Failure paths going down -->
+<line x1="270" y1="160" x2="270" y2="220" stroke="red" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+<line x1="450" y1="160" x2="450" y2="220" stroke="red" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+<line x1="630" y1="160" x2="630" y2="220" stroke="red" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+<line x1="810" y1="160" x2="810" y2="220" stroke="red" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+
+<text x="295" y="195" class="small" fill="red">FAIL</text>
+<text x="475" y="195" class="small" fill="red">FAIL</text>
+<text x="655" y="195" class="small" fill="red">FAIL</text>
+<text x="835" y="195" class="small" fill="red">FAIL</text>
+
+<!-- Failure result -->
+<rect x="200" y="220" width="680" height="50" rx="6" fill="#FFD7D7" stroke="red" stroke-width="2"/>
+<text x="540" y="250" text-anchor="middle" class="bold" fill="#900">Pipeline Aborted &#8594; Notify Developer (Email + GitHub UI Red X)</text>
+
+<!-- Success path -->
+<line x1="810" y1="160" x2="810" y2="320" stroke="green" stroke-width="2" marker-end="url(#arrow)"/>
+
+<rect x="700" y="320" width="220" height="50" rx="6" fill="#D5F5D5" stroke="green" stroke-width="2"/>
+<text x="810" y="340" text-anchor="middle" class="bold" fill="#080">Deployment Successful</text>
+<text x="810" y="360" text-anchor="middle" class="small" fill="#080">(Green checkmark on commit)</text>
+
+<!-- Legend -->
+<rect x="40" y="320" width="280" height="100" fill="#F8F8F8" stroke="#666"/>
+<text x="50" y="340" class="bold">Legend:</text>
+<line x1="55" y1="355" x2="85" y2="355" class="arrow" marker-end="url(#arrow)"/>
+<text x="95" y="360" class="small">Success path (proceeds to next stage)</text>
+<line x1="55" y1="380" x2="85" y2="380" stroke="red" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+<text x="95" y="385" class="small" fill="red">Failure path (pipeline aborted)</text>
+<text x="55" y="408" class="small">Each stage acts as a quality gate</text>
+
+</svg>

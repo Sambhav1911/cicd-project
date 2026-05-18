@@ -1,0 +1,19 @@
+# =====================================================================
+# docker-compose.yml
+# Run the entire stack with a single command:
+#     docker-compose up --build
+# =====================================================================
+version: "3.8"
+
+services:
+  web:
+    # Build the image from the Dockerfile in the current directory
+    build: .
+    container_name: taskmanager-web
+    ports:
+      # Map host port 5000 -> container port 5000
+      - "5000:5000"
+    restart: unless-stopped
+    environment:
+      - FLASK_ENV=production
+    # The healthcheck defined in the Dockerfile is automatically used

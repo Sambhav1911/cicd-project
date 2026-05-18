@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Manager - CI/CD Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        h1 { color: #2c3e50; text-align: center; }
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        .form-group { display: flex; gap: 10px; margin-bottom: 20px; }
+        input[type=text] {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        button {
+            padding: 10px 18px;
+            background: #3498db;
+            color: #fff;
+            border: 0;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover { background: #2980b9; }
+        .delete-btn { background: #e74c3c; }
+        .delete-btn:hover { background: #c0392b; }
+        ul { list-style: none; padding: 0; }
+        li {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .completed { text-decoration: line-through; color: #95a5a6; }
+        .badge {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            background: #2ecc71;
+            color: #fff;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Task Manager</h1>
+        <p class="subtitle">A demo Flask app deployed via an automated CI/CD pipeline</p>
+
+        <div class="form-group">
+            <input type="text" id="taskTitle" placeholder="Enter a new task...">
+            <button onclick="addTask()">Add Task</button>
+        </div>
+
+        <ul id="taskList">
+            {% for task in tasks %}
+            <li id="task-{{ task.id }}">
+                <span class="{% if task.completed %}completed{% endif %}">
+                    {{ task.title }}
+                </span>
+                <div>
+                    <button onclick="toggleTask({{ task.id }}, {{ task.completed|lower }})">
+                        {% if task.completed %}Undo{% else %}Done{% endif %}
+                    </button>
+                    <button class="delete-btn" onclick="deleteTask({{ task.id }})">Delete</button>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <script>
+        // Add a new task by calling the REST API
+        async function addTask() {
+            const title = document.getElementById("taskTitle").value.trim();
+            if (!title) return;
+            await fetch("/api/tasks", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({title: title})
+            });
+            location.reload();
+        }
+
+        // Mark task done / undone
+        async function toggleTask(id, currentStatus) {
+            await fetch(`/api/tasks/${id}`, {
+                method: "PUT",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({completed: !currentStatus})
+            });
+            location.reload();
+        }
+
+        // Delete a task
+        async function deleteTask(id) {
+            await fetch(`/api/tasks/${id}`, {method: "DELETE"});
+            location.reload();
+        }
+    </script>
+</body>
+</html>

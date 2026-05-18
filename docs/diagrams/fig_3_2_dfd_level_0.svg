@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="310"
+     viewBox="0 0 800 310" font-family="Times New Roman, serif">
+<style>
+    .title { font: bold 18px 'Times New Roman', serif; fill: #1F4E79; }
+    .label { font: 14px 'Times New Roman', serif; fill: #000; }
+    .small { font: 12px 'Times New Roman', serif; fill: #000; }
+    .bold { font: bold 14px 'Times New Roman', serif; fill: #000; }
+    .white { font: bold 14px 'Times New Roman', serif; fill: #FFF; }
+    .arrow { stroke: #000; stroke-width: 1.8; fill: none; }
+    .box-blue { fill: #4472C4; stroke: #1F3864; stroke-width: 2; }
+    .box-green { fill: #70AD47; stroke: #385723; stroke-width: 2; }
+    .box-orange { fill: #ED7D31; stroke: #843C0C; stroke-width: 2; }
+    .box-grey { fill: #A6A6A6; stroke: #404040; stroke-width: 2; }
+    .box-light { fill: #DEEBF7; stroke: #1F4E79; stroke-width: 2; }
+    .box-yellow { fill: #FFD966; stroke: #BF8F00; stroke-width: 2; }
+</style>
+
+<defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3"
+            orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L9,3 z" fill="#000"/>
+    </marker>
+</defs>
+
+
+<text x="400" y="30" text-anchor="middle" class="title">DFD Level 0 - Context Diagram</text>
+
+<!-- User entity (rectangle) -->
+<rect x="40" y="120" width="130" height="60" class="box-grey"/>
+<text x="105" y="155" text-anchor="middle" class="white">End User</text>
+
+<!-- Developer entity -->
+<rect x="630" y="120" width="130" height="60" class="box-grey"/>
+<text x="695" y="155" text-anchor="middle" class="white">Developer</text>
+
+<!-- Central process (circle) -->
+<circle cx="400" cy="150" r="70" class="box-blue"/>
+<text x="400" y="145" text-anchor="middle" class="white">Task Manager</text>
+<text x="400" y="165" text-anchor="middle" class="white">System</text>
+
+<!-- Arrows: User -> System -->
+<line x1="170" y1="135" x2="330" y2="135" class="arrow" marker-end="url(#arrow)"/>
+<text x="250" y="125" text-anchor="middle" class="small">Task Operations</text>
+
+<!-- Arrows: System -> User -->
+<line x1="330" y1="165" x2="170" y2="165" class="arrow" marker-end="url(#arrow)"/>
+<text x="250" y="180" text-anchor="middle" class="small">Task Data / Status</text>
+
+<!-- Arrows: Developer -> System -->
+<line x1="630" y1="135" x2="470" y2="135" class="arrow" marker-end="url(#arrow)"/>
+<text x="555" y="125" text-anchor="middle" class="small">Code Push</text>
+
+<!-- Arrows: System -> Developer -->
+<line x1="470" y1="165" x2="630" y2="165" class="arrow" marker-end="url(#arrow)"/>
+<text x="555" y="180" text-anchor="middle" class="small">Pipeline Status</text>
+
+<!-- Legend -->
+<text x="400" y="280" text-anchor="middle" class="small">External Entities (rectangles) interact with the central System (circle).</text>
+
+</svg>

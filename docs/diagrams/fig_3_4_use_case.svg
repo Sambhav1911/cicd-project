@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="460"
+     viewBox="0 0 950 460" font-family="Times New Roman, serif">
+<style>
+    .title { font: bold 18px 'Times New Roman', serif; fill: #1F4E79; }
+    .label { font: 14px 'Times New Roman', serif; fill: #000; }
+    .small { font: 12px 'Times New Roman', serif; fill: #000; }
+    .bold { font: bold 14px 'Times New Roman', serif; fill: #000; }
+    .white { font: bold 14px 'Times New Roman', serif; fill: #FFF; }
+    .arrow { stroke: #000; stroke-width: 1.8; fill: none; }
+    .box-blue { fill: #4472C4; stroke: #1F3864; stroke-width: 2; }
+    .box-green { fill: #70AD47; stroke: #385723; stroke-width: 2; }
+    .box-orange { fill: #ED7D31; stroke: #843C0C; stroke-width: 2; }
+    .box-grey { fill: #A6A6A6; stroke: #404040; stroke-width: 2; }
+    .box-light { fill: #DEEBF7; stroke: #1F4E79; stroke-width: 2; }
+    .box-yellow { fill: #FFD966; stroke: #BF8F00; stroke-width: 2; }
+</style>
+
+<defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3"
+            orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L9,3 z" fill="#000"/>
+    </marker>
+</defs>
+
+
+<text x="475" y="30" text-anchor="middle" class="title">Use Case Diagram</text>
+
+<!-- System boundary -->
+<rect x="200" y="60" width="550" height="380" fill="none" stroke="#1F4E79" stroke-width="2"/>
+<text x="475" y="80" text-anchor="middle" class="bold">Task Manager System</text>
+
+<!-- End User Actor (stick figure) -->
+<g transform="translate(70, 180)">
+    <circle cx="0" cy="0" r="14" fill="none" stroke="#000" stroke-width="2"/>
+    <line x1="0" y1="14" x2="0" y2="55" stroke="#000" stroke-width="2"/>
+    <line x1="-20" y1="30" x2="20" y2="30" stroke="#000" stroke-width="2"/>
+    <line x1="0" y1="55" x2="-15" y2="85" stroke="#000" stroke-width="2"/>
+    <line x1="0" y1="55" x2="15" y2="85" stroke="#000" stroke-width="2"/>
+    <text x="0" y="105" text-anchor="middle" class="bold">End User</text>
+</g>
+
+<!-- Developer Actor -->
+<g transform="translate(880, 180)">
+    <circle cx="0" cy="0" r="14" fill="none" stroke="#000" stroke-width="2"/>
+    <line x1="0" y1="14" x2="0" y2="55" stroke="#000" stroke-width="2"/>
+    <line x1="-20" y1="30" x2="20" y2="30" stroke="#000" stroke-width="2"/>
+    <line x1="0" y1="55" x2="-15" y2="85" stroke="#000" stroke-width="2"/>
+    <line x1="0" y1="55" x2="15" y2="85" stroke="#000" stroke-width="2"/>
+    <text x="0" y="105" text-anchor="middle" class="bold">Developer</text>
+</g>
+
+<!-- Use cases (ovals) for End User -->
+<ellipse cx="320" cy="120" rx="80" ry="25" class="box-light"/>
+<text x="320" y="125" text-anchor="middle" class="label">Create Task</text>
+
+<ellipse cx="320" cy="180" rx="80" ry="25" class="box-light"/>
+<text x="320" y="185" text-anchor="middle" class="label">View Tasks</text>
+
+<ellipse cx="320" cy="240" rx="80" ry="25" class="box-light"/>
+<text x="320" y="245" text-anchor="middle" class="label">Update Task</text>
+
+<ellipse cx="320" cy="300" rx="80" ry="25" class="box-light"/>
+<text x="320" y="305" text-anchor="middle" class="label">Delete Task</text>
+
+<ellipse cx="320" cy="360" rx="80" ry="25" class="box-light"/>
+<text x="320" y="365" text-anchor="middle" class="label">Check Health</text>
+
+<!-- Use cases for Developer -->
+<ellipse cx="630" cy="120" rx="80" ry="25" class="box-yellow"/>
+<text x="630" y="125" text-anchor="middle" class="label">Push Code</text>
+
+<ellipse cx="630" cy="180" rx="80" ry="25" class="box-yellow"/>
+<text x="630" y="185" text-anchor="middle" class="label">Run Tests</text>
+
+<ellipse cx="630" cy="240" rx="80" ry="25" class="box-yellow"/>
+<text x="630" y="245" text-anchor="middle" class="label">Build Image</text>
+
+<ellipse cx="630" cy="300" rx="80" ry="25" class="box-yellow"/>
+<text x="630" y="305" text-anchor="middle" class="label">Deploy App</text>
+
+<ellipse cx="630" cy="360" rx="80" ry="25" class="box-yellow"/>
+<text x="630" y="365" text-anchor="middle" class="label">View Pipeline</text>
+
+<!-- Lines from End User actor to use cases -->
+<line x1="92" y1="180" x2="240" y2="120" stroke="#000" stroke-width="1.2"/>
+<line x1="92" y1="180" x2="240" y2="180" stroke="#000" stroke-width="1.2"/>
+<line x1="92" y1="180" x2="240" y2="240" stroke="#000" stroke-width="1.2"/>
+<line x1="92" y1="180" x2="240" y2="300" stroke="#000" stroke-width="1.2"/>
+<line x1="92" y1="180" x2="240" y2="360" stroke="#000" stroke-width="1.2"/>
+
+<!-- Lines from Developer actor to use cases -->
+<line x1="858" y1="180" x2="710" y2="120" stroke="#000" stroke-width="1.2"/>
+<line x1="858" y1="180" x2="710" y2="180" stroke="#000" stroke-width="1.2"/>
+<line x1="858" y1="180" x2="710" y2="240" stroke="#000" stroke-width="1.2"/>
+<line x1="858" y1="180" x2="710" y2="300" stroke="#000" stroke-width="1.2"/>
+<line x1="858" y1="180" x2="710" y2="360" stroke="#000" stroke-width="1.2"/>
+
+</svg>
