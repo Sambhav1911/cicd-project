@@ -140,11 +140,10 @@ A single `tasks` table managed by SQLAlchemy ORM:
 | completed | BOOLEAN | DEFAULT FALSE |
 | created_at | DATETIME | DEFAULT CURRENT_TIMESTAMP |
 
-## Author
+## Author - Sambhav 
 
-Final Year Project — MCA / BCA / MSc(DS)
-Industry partner: **Pinsout, Noida**
+Final Year Project — MCA
 
 ## License
 
-Academic / Educational use.
+Academic / Educational .
